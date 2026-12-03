@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>ZERO O₂ : 420</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-viewport">
+    <div id="canvas-container">
+      <canvas id="gameCanvas"></canvas>
+      <div id="danger-vignette"></div>
+
+      <!-- HUD SUPERIOR -->
+      <div id="hud">
+        <div class="hud-group">
+          <div class="hud-chip">SECTOR <strong id="hud-room">1/10</strong></div>
+          <div class="hud-chip lives-chip"><strong id="hud-lives">♥♥♥</strong></div>
+          <div class="hud-chip">PTS <strong id="hud-score">0</strong></div>
+          <div id="hud-combo" class="hud-chip combo-chip hidden">RACHA <strong>x2</strong></div>
+        </div>
+        <div class="hud-group">
+          <div id="hud-timer" class="hud-chip timer-chip">O₂ <strong id="timer-val">35.0s</strong></div>
+          <button id="pause-btn" class="icon-btn" title="Pausa (Esc / P)">II</button>
+          <button id="mute-btn" class="icon-btn" title="Silenciar (M)">🔊</button>
+          <button id="fullscreen-btn" class="icon-btn" title="Pantalla completa (F)">⛶</button>
+        </div>
+      </div>
+
+      <!-- BARRA DE CARGAS -->
+      <div id="energy-bar-container" title="Cada 6 pastillas cargas 1 Dash. Con 5 cargas entras en Sobrecarga">
+        <div id="energy-bar-fill"></div>
+        <div class="bar-segments">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <span id="energy-bar-label">CARGANDO DASH: 0/6 PASTILLAS</span>
+      </div>
+
+      <!-- BANNER DE AVISOS Y GUÍA DEL TUTORIAL -->
+      <div id="powerup-banner" class="hidden"></div>
+
+      <!-- PANTALLA DE INICIO -->
+      <div id="start-screen" class="overlay-screen">
+        <span class="badge">NAVE FUERA DE CONTROL // O₂ BAJANDO</span>
+        <h1>ZERO O₂ : 420</h1>
+        <p class="subtitle">La tripulación de la nave la ha descuidado completamente por pasarsela de fiesta y drogandose<br>Entraron monstruos invasores y el O₂ cae en picado.<br>Ya que van a morir igual la tripulación decide competir a ver quien llega más lejos en la nave consumiendo todas las sutancias que se encuentren por el camino<br> ¡Asi que agarra impulso, revienta sectores y aguanta hasta el ultimo aliento o hasta la ultima pastilla!</p>
+        <div class="btn-group">
+          <button id="start-btn" class="primary-btn">IR A POR TODO</button>
+          <button id="tutorial-btn" class="secondary-btn">TUTORIAL</button>
+          <button id="customize-btn" class="primary-btn">TRIPULACIÓN Y SALAS</button>
+        </div>
+      </div>
+
+      <!-- PANTALLA DE PERSONALIZACIÓN Y DESBLOQUEABLES -->
+      <div id="customize-screen" class="overlay-screen hidden">
+        <span class="badge">HANGAR DE DESBLOQUEABLES</span>
+        <h2>PERSONAJES Y TILESETS</h2>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <strong>PERSONAJE</strong>
+            <div id="char-list" class="unlock-list"></div>
+          </div>
+          <div class="guide-card">
+            <strong>TILESET DE SALA</strong>
+            <div id="tileset-list" class="unlock-list"></div>
+          </div>
+        </div>
+
+        <p id="unlock-stats" class="subtitle"></p>
+
+        <div class="btn-group">
+          <button id="back-from-custom-btn" class="secondary-btn">VOLVER</button>
+        </div>
+      </div>
+
+      <!-- MENÚ DE PAUSA -->
+      <div id="pause-screen" class="overlay-screen hidden">
+        <span class="badge">RESPIRO EN MEDIO DEL DESASTRE</span>
+        <h2>PAUSA</h2>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <strong>MOVIMIENTO</strong>
+            <span>WASD / FLECHAS (o deslizar)</span>Chocar contra paredes sin sobrecarga corta el movimiento y resta <span>20 pts</span>
+          </div>
+          <div class="guide-card">
+            <strong>BOOSTS (TODOS DAN +1 CARGA)</strong>
+            <span>Hoja:</span> +4.5s de O₂ <span>Cigarro:</span> imán de pastillas (5s) <span>Seta:</span> escudo de invulnerabilidad (5s)
+          </div>
+          <div class="guide-card">
+            <strong>DASH Y SOBREDOSIS</strong>
+            <span>ESPACIO (o doble toque)</span>para Dash y matar enemigos<span>Modo Sobredosis:</span>Al usar dash con 5/5 cargas otorga<br>Velocidad, escudo, iman(3.5s)<br><br>Al acabarse + 1 vida (si no se tiene completa)
+          </div>
+        </div>
+        <div class="btn-group">
+          <button id="resume-btn" class="secondary-btn">SEGUIR (ESC)</button>
+          <button id="pause-restart-btn" class="primary-btn">REINICIAR RUN</button>
+          <button id="menu-btn" class="danger-btn">MENÚ</button>
+        </div>
+      </div>
+
+      <!-- PANTALLA DE FIN DE PARTIDA -->
+      <div id="gameover-screen" class="overlay-screen hidden">
+        <h2 id="end-title">FIN DE LA FIESTA</h2>
+        <p id="end-reason" class="subtitle"></p>
+        <div class="stats-box">
+          <div>SECTORES CRUZADOS: <strong id="final-rooms">0</strong></div>
+          <div>PUNTUACIÓN FINAL: <strong id="final-score">0</strong></div>
+          <div class="best">RÉCORD PERSONAL: <strong id="best-score">0</strong></div>
+        </div>
+        <div class="btn-group">
+          <button id="continue-btn" class="secondary-btn hidden">SEGUIR SIN LÍMITE (+15s)</button>
+          <button id="restart-btn" class="primary-btn">OTRA RONDA (R)</button>
+          <button id="tutorial-menu-btn" class="primary-btn hidden">VOLVER AL MENÚ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="rooms.js"></script>
+  <script src="audio.js"></script>
+  <script src="ui.js"></script>
+  <script src="game.js"></script>
+  <script src="input.js"></script>
+</body>
+</html>
