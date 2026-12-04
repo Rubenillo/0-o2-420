@@ -50,15 +50,24 @@ enemiesImg.onload = () => { enemiesLoaded = true; };
 // ==========================================
 // 2. ESCALADO DINÁMICO A PANTALLA COMPLETA
 // ==========================================
-const LOGICAL_HEIGHT = 600;
+const BASE_LOGICAL_HEIGHT = 600;
 
 /**
- * Ajusta la resolución lógica del canvas manteniendo la relación de aspecto.
+ * Ajusta la resolución lógica del canvas para que tanto el alto base
+ * como el ancho completo de la sala actual quepan siempre en pantalla.
  */
 function resizeCanvas() {
   const aspect = window.innerWidth / window.innerHeight;
-  canvas.height = LOGICAL_HEIGHT;
-  canvas.width = Math.ceil(LOGICAL_HEIGHT * aspect);
+  const roomCols = (typeof currentGrid !== 'undefined' && currentGrid.length > 0)
+    ? currentGrid[0].length
+    : 13;
+
+  // Ancho mínimo necesario para que la sala entera + margen quepan en móvil vertical
+  const minRoomWidth = (roomCols + 0.5) * TILE_SIZE;
+  const requiredHeightForWidth = Math.ceil(minRoomWidth / aspect);
+
+  canvas.height = Math.max(BASE_LOGICAL_HEIGHT, requiredHeightForWidth);
+  canvas.width = Math.ceil(canvas.height * aspect);
 }
 
 window.addEventListener('resize', resizeCanvas);
@@ -435,6 +444,7 @@ function loadRoom(type, fixedIndex = null) {
   } else {
     banner.classList.remove('tutorial-tip');
   }
+  resizeCanvas();
 }
 
 function startGame() {

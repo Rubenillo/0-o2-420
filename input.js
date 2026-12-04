@@ -78,37 +78,47 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') setDirection({ x: 1, y: 0 });
 });
 
-// Controles táctiles para móvil (deslizamiento y doble toque para Dash)
+// Controles táctiles instantáneos para móvil (detección continua en touchmove + doble toque para Dash)
 let touchStartX = 0;
 let touchStartY = 0;
 let lastTapTime = 0;
+let swipeTriggeredThisTouch = false;
 
 window.addEventListener('touchstart', e => {
-  if (isPaused) return;
-  if (e.touches.length > 0) {
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
+  if (isPaused || e.touches.length === 0) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+  swipeTriggeredThisTouch = false;
 
-    const now = performance.now();
-    if (now - lastTapTime < 280) {
-      triggerDash();
-    }
+  const now = performance.now();
+  if (now - lastTapTime < 260) {
+    triggerDash();
+    lastTapTime = 0;
+  } else {
     lastTapTime = now;
   }
 }, { passive: true });
 
-window.addEventListener('touchend', e => {
-  if (isPaused) return;
-  if (e.changedTouches.length > 0) {
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) > 24) {
-      if (Math.abs(dx) > Math.abs(dy)) {
-        setDirection(dx > 0 ? { x: 1, y: 0 } : { x: -1, y: 0 });
-      } else {
-        setDirection(dy > 0 ? { x: 0, y: 1 } : { x: 0, y: -1 });
-      }
+window.addEventListener('touchmove', e => {
+  if (isPaused || !gameStarted || isGameOver || e.touches.length === 0) return;
+  const curX = e.touches[0].clientX;
+  const curY = e.touches[0].clientY;
+  const dx = curX - touchStartX;
+  const dy = curY - touchStartY;
+  const dist = Math.max(Math.abs(dx), Math.abs(dy));
+
+  // Umbral corto (14px): cambia de dirección al instante sin esperar a levantar el dedo
+  if (dist > 14) {
+    if (Math.abs(dx) > Math.abs(dy)) {
+      setDirection(dx > 0 ? { x: 1, y: 0 } : { x: -1, y: 0 });
+    } else {
+      setDirection(dy > 0 ? { x: 0, y: 1 } : { x: 0, y: -1 });
     }
+    // Reancla el origen para poder encadenar otro giro sin levantar el pulgar
+    touchStartX = curX;
+    touchStartY = curY;
+    swipeTriggeredThisTouch = true;
+    lastTapTime = 0; // Evita que un deslizamiento se confunda con doble toque
   }
 }, { passive: true });
 

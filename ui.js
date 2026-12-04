@@ -8,7 +8,7 @@
 
 const SAVE_KEY = 'zeroO2420Save_v1';
 
-// Definición de tilesets desbloqueables
+// Definición de tilesets desbloqueables (exigentes y por hito único)
 const TILESET_DEFS = {
   lilac: {
     name: 'Cosmic Lilac',
@@ -21,29 +21,29 @@ const TILESET_DEFS = {
     name: 'Sector Azul',
     src: 'assets/CosmicBlue_Tiles.png',
     bgColor: '#111a3d',
-    reqText: '3 salas o 500 pts',
-    isUnlocked: (s) => s.bestRooms >= 3 || s.bestScore >= 500
+    reqText: 'Supera 5 sectores',
+    isUnlocked: (s) => s.bestRooms >= 5
   },
   green: {
     name: 'Bio-Verde',
     src: 'assets/CosmicGreen_Tiles.png',
     bgColor: '#e7dea2',
-    reqText: '6 salas o 1500 pts',
-    isUnlocked: (s) => s.bestRooms >= 6 || s.bestScore >= 1500
-  },
-  sepia: {
-    name: 'Archivo Sepia',
-    src: 'assets/CosmicSepia_Tiles.png',
-    bgColor: '#4b342a',
-    reqText: '10 salas o 3000 pts',
-    isUnlocked: (s) => s.bestRooms >= 10 || s.bestScore >= 3000
+    reqText: 'Completa los 10 sectores',
+    isUnlocked: (s) => s.bestRooms >= 10
   },
   bw: {
     name: 'Noir B&N',
     src: 'assets/CosmicBW_Tiles.png',
     bgColor: '#252525',
-    reqText: '8 salas o 2 Sobredosis',
-    isUnlocked: (s) => s.bestRooms >= 8 || s.overdriveCount >= 2
+    reqText: '15 Sobredosis activadas',
+    isUnlocked: (s) => s.overdriveCount >= 15
+  },
+  sepia: {
+    name: 'Archivo Sepia',
+    src: 'assets/CosmicSepia_Tiles.png',
+    bgColor: '#4b342a',
+    reqText: '15 sectores en Modo Infinito',
+    isUnlocked: (s) => s.bestRooms >= 15
   }
 };
 
@@ -58,20 +58,20 @@ const CHARACTER_DEFS = {
   alienCat: {
     name: 'Gato Alien',
     src: 'assets/AlienCat.png',
-    reqText: '8 salas o 3000 pts',
-    isUnlocked: (s) => s.bestRooms >= 8 || s.bestScore >= 3000
+    reqText: 'Completa los 10 sectores',
+    isUnlocked: (s) => s.bestRooms >= 10
   },
   greyAlien: {
     name: 'Alien Fumeta',
     src: 'assets/GreyAlien.png',
-    reqText: '10 salas o 5000 pts',
-    isUnlocked: (s) => s.bestRooms >= 10 || s.bestScore >= 5000
+    reqText: '15 sectores en Modo Infinito',
+    isUnlocked: (s) => s.bestRooms >= 15
   },
   xenomorph: {
     name: 'Xenomorfo',
     src: 'assets/Xenomorph.png',
-    reqText: '15 salas o 5 Sobredosis',
-    isUnlocked: (s) => s.bestRooms >= 15 || s.overdriveCount >= 5
+    reqText: '25 sectores en Modo Infinito',
+    isUnlocked: (s) => s.bestRooms >= 25
   }
 };
 
