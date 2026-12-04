@@ -51,6 +51,9 @@ enemiesImg.onload = () => { enemiesLoaded = true; };
 // 2. ESCALADO DINÁMICO A PANTALLA COMPLETA
 // ==========================================
 const BASE_LOGICAL_HEIGHT = 600;
+const SPRITE_SIZE = 16;
+const TILE_SIZE = 48;
+let currentGrid = [];
 
 /**
  * Ajusta la resolución lógica del canvas para que tanto el alto base
@@ -58,11 +61,8 @@ const BASE_LOGICAL_HEIGHT = 600;
  */
 function resizeCanvas() {
   const aspect = window.innerWidth / window.innerHeight;
-  const roomCols = (typeof currentGrid !== 'undefined' && currentGrid.length > 0)
-    ? currentGrid[0].length
-    : 13;
+  const roomCols = currentGrid.length > 0 ? currentGrid[0].length : 13;
 
-  // Ancho mínimo necesario para que la sala entera + margen quepan en móvil vertical
   const minRoomWidth = (roomCols + 0.5) * TILE_SIZE;
   const requiredHeightForWidth = Math.ceil(minRoomWidth / aspect);
 
@@ -76,9 +76,6 @@ resizeCanvas();
 // ==========================================
 // 3. COORDENADAS DEL TILESET Y DIBUJO DE TILES
 // ==========================================
-const SPRITE_SIZE = 16;
-const TILE_SIZE = 48;
-
 const SPRITES = {
   wallTopLeft:      { col: 0, row: 0 },
   wallTop:          { col: 1, row: 0 },
@@ -160,7 +157,6 @@ let isPaused = false;
 let isTutorial = false;
 
 let currentRoomType = 'small';
-let currentGrid = [];
 let boostMap = {};
 let enemies = [];
 let traps = [];
